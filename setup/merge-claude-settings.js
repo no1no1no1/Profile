@@ -14,7 +14,7 @@ const union = (a = [], b = []) => [...new Set([...a, ...b])];
 user.permissions ??= {};
 for (const k of ['allow', 'deny']) user.permissions[k] = union(user.permissions[k], repo.permissions[k]);
 user.hooks ??= {};
-for (const [event, entries] of Object.entries(repo.hooks)) {
+for (const [event, entries] of Object.entries(repo.hooks ?? {})) {
   const existing = user.hooks[event] ?? [];
   const cmds = new Set(existing.flatMap((e) => e.hooks?.map((h) => h.command) ?? []));
   user.hooks[event] = [...existing, ...entries.filter((e) => !e.hooks.every((h) => cmds.has(h.command)))];
